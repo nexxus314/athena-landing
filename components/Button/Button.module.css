@@ -1,0 +1,55 @@
+.button {
+  --h: 52px;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  height: var(--h);
+  padding: 0 6px 0 24px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 15px;
+  white-space: nowrap;
+  transition: background-position 0.6s var(--ease), border-color 0.3s, transform 0.3s var(--ease);
+}
+.button:active { transform: scale(0.97); }
+.button:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+.sm { --h: 44px; }
+
+.primary {
+  background: linear-gradient(100deg, var(--yellow), var(--orange), var(--pink), var(--orange), var(--yellow)) 0 0 / 300% 100%;
+  color: var(--night);
+}
+.primary:hover { background-position: 100% 0; }
+
+.ghost {
+  border: 1px solid var(--line);
+  background: rgba(11, 7, 20, 0.35);
+  backdrop-filter: blur(10px);
+  color: var(--text);
+}
+.ghost:hover { border-color: rgba(255, 255, 255, 0.4); }
+
+/* Rolling label: the text and a copy of it (::after) slide up together. */
+.label { position: relative; overflow: hidden; display: block; height: 1.5em; }
+.label > span,
+.label::after { display: block; line-height: 1.5em; transition: transform 0.5s var(--ease); }
+.label::after { content: attr(data-text); position: absolute; left: 0; top: 100%; }
+.button:hover .label > span,
+.button:hover .label::after { transform: translateY(-100%); }
+
+/* Arrow swap inside the circle. */
+.icon {
+  position: relative;
+  overflow: hidden;
+  width: calc(var(--h) - 12px);
+  height: calc(var(--h) - 12px);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.primary .icon { background: var(--night); color: var(--yellow); }
+.ghost .icon { background: var(--text); color: var(--night); }
+.icon svg { position: absolute; width: 16px; height: 16px; transition: transform 0.5s var(--ease); }
+.icon svg:last-child { transform: translate(-150%, 150%); }
+.button:hover .icon svg:first-child { transform: translate(150%, -150%); }
+.button:hover .icon svg:last-child { transform: translate(0, 0); }

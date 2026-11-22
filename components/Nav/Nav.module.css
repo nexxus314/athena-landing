@@ -1,0 +1,21 @@
+.nav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  padding: 14px 0;
+  background: linear-gradient(rgba(11, 7, 20, 0.75), transparent);
+}
+.inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.logo {
+  font-family: var(--font-script), cursive;
+  font-size: 34px;
+  line-height: 1;
+  text-shadow: 0 0 18px rgba(255, 61, 139, 0.6);
+}
+.links { display: flex; gap: 32px; font-size: 14px; font-weight: 500; letter-spacing: 0.04em; }
+.links a { opacity: 0.75; transition: opacity 0.2s; }
+.links a:hover { opacity: 1; }
+
+@media (max-width: 760px) {
+  .links { display: none; }
+}
