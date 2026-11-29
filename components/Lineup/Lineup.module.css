@@ -16,7 +16,7 @@
 }
 
 .num { display: block; margin-bottom: 18px; font-family: var(--display); font-size: 18px; color: var(--muted); letter-spacing: 0.1em; }
-.name { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(52px, 7.5vw, 120px); line-height: 0.9; margin: 10px 0 24px; }
+.name { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(52px, 7.5vw, 120px); line-height: 0.9; margin: 10px 0 24px; text-wrap: balance; }
 .text { color: var(--muted); max-width: 420px; font-size: 17px; }
 .count { margin: 20px 0 28px; font-weight: 600; color: var(--teal); letter-spacing: 0.05em; }
 

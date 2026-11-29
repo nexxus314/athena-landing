@@ -89,8 +89,20 @@
 .fade { position: absolute; inset: 0; background: var(--night); pointer-events: none; }
 
 @media (max-width: 760px) {
-  .intro { bottom: 5vh; }
-  .specs { left: 6vw; right: 6vw; top: auto; bottom: 6vh; translate: none; }
+  /* Console sits in the middle band so the intro copy below never covers it. */
+  .console { --h: 42svh; bottom: auto; top: 20svh; }
+  .intro { bottom: 5svh; }
+  /* Specs slide over the products, so give them a scrim. */
+  .specs {
+    left: 0;
+    right: 0;
+    top: auto;
+    bottom: 0;
+    max-width: none;
+    translate: none;
+    padding: 140px 6vw 5svh;
+    background: linear-gradient(transparent, rgba(11, 7, 20, 0.92) 40%);
+  }
   .scrollHint { display: none; }
   .pad { --w: 46vw; }
 }
